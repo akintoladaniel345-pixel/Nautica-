@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Place An Order</title>
+  <style>
+    table {
+      width: 90%;
+      border-collapse: collapse;
+      margin: 20px auto;
+    }
+    th, td {
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background-color: #f2f2f2;
+      width: 25%;
+    }
+    input[type="submit"] {
+      background-color: #007BFF; /* Blue background */
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      border-radius: 4px;
+    }
+    input[type="submit"]:hover {
+      background-color: #0056b3; /* Darker blue on hover */
+    }
+  </style>
+</head>
+<body>
+  <img src="https://tse1.mm.bing.net/th/id/OIP.7BCIHA0ShLWvYE-FcwM6ZgHaEM?w=2050&h=1163&rs=1&pid=ImgDetMain&o=7&rm=3"
+       alt="Nautica Title USA - Place An Order" style="width:100%; height:auto; border-radius:8px; margin-bottom:20px;">
+  <h2 style="text-align:center;">Place An Order</h2>
+  <p style="text-align:center;">To place an order, please complete and submit the form below:</p>
+
+  <form action="submit_order.php" method="post">
+    <table border="1">
+      <!-- Contact Details -->
+      <tr><th colspan="2">Contact Details</th></tr>
+      <tr><td>Contact Name *</td><td><input type="text" name="contact_name" required></td></tr>
+      <tr><td>Phone Number *</td><td><input type="tel" name="phone" required></td></tr>
+      <tr><td>Company</td><td><input type="text" name="company"></td></tr>
+      <tr><td>Fax Number *</td><td><input type="tel" name="fax" required></td></tr>
+      <tr><td>Email Address *</td><td><input type="email" name="email" required></td></tr>
+
+      <!-- Transaction Type -->
+      <tr><th colspan="2">Type *</th></tr>
+      <tr><td>Transaction</td>
+          <td>
+            <input type="radio" name="type" value="purchase" required> Purchase
+            <input type="radio" name="type" value="refinance"> Refinance
+          </td>
+      </tr>
+
+      <!-- Forwarded Items -->
+      <tr><th colspan="2">Forwarded Items</th></tr>
+      <tr><td>Items</td>
+          <td>
+            <input type="checkbox" name="items[]" value="warranty_deed"> Warranty Deed
+            <input type="checkbox" name="items[]" value="prior_title_policy"> Prior Title Policy
+            <input type="checkbox" name="items[]" value="prior_survey"> Prior Survey
+            <input type="checkbox" name="items[]" value="contract"> Contract
+            <input type="checkbox" name="items[]" value="insurance"> Insurance
+          </td>
+      </tr>
+
+      <!-- Buyer Information -->
+      <tr><th colspan="2">Buyer Information</th></tr>
+      <tr><td>Full Name *</td><td><input type="text" name="buyer_name" required></td></tr>
+      <tr><td>Phone Number *</td><td><input type="tel" name="buyer_phone" required></td></tr>
+      <tr><td>Marital Status *</td><td><input type="text" name="buyer_marital_status" required></td></tr>
+
+      <!-- Seller Information -->
+      <tr><th colspan="2">Seller Information</th></tr>
+      <tr><td>Full Name *</td><td><input type="text" name="seller_name" required></td></tr>
+      <tr><td>Phone Number *</td><td><input type="tel" name="seller_phone" required></td></tr>
+      <tr><td>Marital Status *</td><td><input type="text" name="seller_marital_status" required></td></tr>
+
+      <!-- Order Items -->
+      <tr><th colspan="2">Order Items</th></tr>
+      <tr><td>Items</td>
+          <td>
+            <input type="checkbox" name="order_items[]" value="survey"> Survey/Elevation Certificate
+            <input type="checkbox" name="order_items[]" value="insurance_certificate"> Insurance Certificate
+            <input type="checkbox" name="order_items[]" value="inspection"> Termite/Roof Inspection
+          </td>
+      </tr>
+
+      <!-- Property Information -->
+      <tr><th colspan="2">Property Information</th></tr>
+      <tr><td>Address *</td><td><input type="text" name="property_address" required></td></tr>
+      <tr><td>City *</td><td><input type="text" name="property_city" required></td></tr>
+      <tr><td>State *</td><td><select name="property_state" required><option value="FL">Florida</option></select></td></tr>
+      <tr><td>Zip Code *</td><td><input type="text" name="property_zip" required></td></tr>
+      <tr><td>County *</td><td><input type="text" name="property_county" required></td></tr>
+
+      <!-- Realtors -->
+      <tr><th colspan="2">Realtors</th></tr>
+      <tr><td>Listing Agent *</td><td><input type="text" name="listing_agent" required></td></tr>
+      <tr><td>Phone *</td><td><input type="tel" name="listing_phone" required></td></tr>
+      <tr><td>Company *</td><td><input type="text" name="listing_company" required></td></tr>
+      <tr><td>Selling Agent *</td><td><input type="text" name="selling_agent" required></td></tr>
+      <tr><td>Phone *</td><td><input type="tel" name="selling_phone" required></td></tr>
+      <tr><td>Company *</td><td><input type="text" name="selling_company" required></td></tr>
+
+      <!-- Condo/HOA -->
+      <tr><th colspan="2">CONDO/HOA</th></tr>
+      <tr><td>Is Condo/HOA *</td>
+          <td>
+            <input type="radio" name="condo" value="yes" required> Yes
+            <input type="radio" name="condo" value="no"> No
+          </td>
+      </tr>
+      <tr><td>Name</td><td><input type="text" name="hoa_name"></td></tr>
+      <tr><td>Phone</td><td><input type="tel" name="hoa_phone"></td></tr>
+
+      <!-- Payoff Information -->
+      <tr><th colspan="2">Payoff Information</th></tr>
+      <tr><td>Lender</td><td><input type="text" name="payoff_lender"></td></tr>
+      <tr><td>Loan #</td><td><input type="text" name="payoff_loan"></td></tr>
+      <tr><td>Phone</td><td><input type="tel" name="payoff_phone"></td></tr>
+
+      <!-- New Lender Information -->
+      <tr><th colspan="2">New Lender Information</th></tr>
+      <tr><td>Mortgagee Clause</td><td><input type="text" name="mortgagee_clause"></td></tr>
+      <tr><td>New Loan Amount ($) *</td><td><input type="number" name="new_loan_amount" required></td></tr>
+      <tr><td>Company</td><td><input type="text" name="new_lender_company"></td></tr>
+      <tr><td>Phone</td><td><input type="tel" name="new_lender_phone"></td></tr>
+      <tr><td>Estimated Closing Date</td><td><input type="date" name="closing_date"></td></tr>
+      <tr><td>Additional Details</td><td><textarea name="additional_details"></textarea></td></tr>
+
+      <!-- Submit -->
+      <tr><td colspan="2" style="text-align:center;">
+        <input type="submit" value="Submit My Query">
+      </td></tr>
+    </table>
+  </form>
+  <footer>
+<footer style="font-size:14px; text-align:center; margin-top:20px;">
+  © Nautica Title USA Inc. 2014<br>
+  1035 South State Road 7, Suite 315-3<br>
+  Wellington, FL 33414<br>
+  Phone: <a href="tel:+17274913933">(727) 491-3933</a> | 
+  Fax: <a href="fax:+18772058835">(877) 205-8835</a>
+</footer>
+</body>
+</html>

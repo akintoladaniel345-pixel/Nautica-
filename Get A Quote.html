@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Estimation Calculator</title>
+</head>
+<body>
+  <style>
+    body {
+      margin: 40px;
+      font-family: 'Open Sans', Arial, sans-serif;
+      color: #333;
+      background-color: #f9f9f9;
+    }
+    header {
+      background: #003366;
+      color: #fff;
+      padding: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    header nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 600;
+    }
+    .hero {
+      background: url('hero-image.jpg') center/cover no-repeat;
+      color: #fff;
+      text-align: center;
+      padding: 120px 20px;
+    }
+    .hero h1 {
+  font-size: 40px;
+  font-weight: 800; /* Makes the text bolder */
+  color: #ffffff; /* Ensures high contrast on dark backgrounds */
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6); /* Adds depth and clarity */
+  margin-bottom: 20px;
+}
+    .hero p {
+      font-size: 1.2em;
+      margin-bottom: 30px;
+    }
+    .hero button {
+      background: #ffcc00;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1em;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    section {
+      padding: 60px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    section h2 {
+      background: #3b82a6;
+      text-align: center;
+      margin-bottom: 40px;
+      color: #180066;
+      text-size-adjust: 40px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .card h3 {
+      margin-bottom: 15px;
+      color: #003366;
+    }
+    .testimonials {
+      background: #eef3f7;
+      padding: 60px 20px;
+    }
+    .testimonial {
+      background: #fff;
+      padding: 20px;
+      margin: 10px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    footer {
+      background: #003366;
+      color: #fff;
+      text-align: center;
+      padding: 30px 20px;
+    }
+    footer a {
+      color: #ffcc00;
+      text-decoration: none;
+    }
+  </style>
+  <img src="https://tse1.mm.bing.net/th/id/OIP.nGPU5OcvkvIqP5BHW5MbpAHaEs?rs=1&pid=ImgDetMain&o=7&rm=3" width="100%" height="auto" alt="Nautica Title USA - Get A Quote" style="border-radius:8px; margin-bottom:20px;">
+  <h2>Get A Quote: Estimation Calculator</h2>
+  <p>To get a quote, simply select Refinance or Purchase and complete and submit the relevant form:</p>
+
+  <form action="submit_quote.php" method="post">
+    <!-- Transaction Type -->
+    <fieldset>
+      <legend>Transaction Type</legend>
+      <label><input type="radio" name="transaction" value="refinance"> Refinance</label>
+      <label><input type="radio" name="transaction" value="purchase"> Purchase</label>
+    </fieldset>
+
+    <!-- Property Information -->
+    <fieldset>
+      <legend>Property Information</legend>
+      <label>Property Address:<br>
+        <input type="text" name="address" required>
+      </label><br><br>
+
+      <label>Property State:<br>
+        <select name="state" required>
+          <option value="">-- Select State --</option>
+          <option value="FL">Florida</option>
+          <option value="NY">New York</option>
+          <option value="CA">California</option>
+          <!-- Add more states -->
+        </select>
+      </label><br><br>
+
+      <label>ZIP Code:<br>
+        <input type="text" name="zip" required>
+      </label><br><br>
+
+      <label>Property Type:<br>
+        <select name="property_type" required>
+          <option value="">-- Select Type --</option>
+          <option value="single_family">Single Family</option>
+          <option value="condo">Condo</option>
+          <option value="townhouse">Townhouse</option>
+        </select>
+      </label><br><br>
+
+      <label>Is this property part of a PUD?<br>
+        <input type="radio" name="pud" value="yes"> Yes
+        <input type="radio" name="pud" value="no"> No
+      </label>
+    </fieldset>
+
+    <!-- Loan Information -->
+    <fieldset>
+      <legend>Transaction Information</legend>
+      <label>Loan Amount ($):<br>
+        <input type="number" name="loan_amount" required>
+      </label><br><br>
+
+      <label>Loan Type:<br>
+        <select name="loan_type" required>
+          <option value="">-- Select Loan Type --</option>
+          <option value="conventional">Conventional</option>
+          <option value="fha">FHA</option>
+          <option value="va">VA</option>
+        </select>
+      </label><br><br>
+
+      <label>Loan Product:<br>
+        <select name="loan_product" required>
+          <option value="">-- Select Loan Product --</option>
+          <option value="fixed">Fixed Rate</option>
+          <option value="arm">Adjustable Rate (ARM)</option>
+        </select>
+      </label><br><br>
+
+      <label>Is this refinance transaction cash out?<br>
+        <input type="radio" name="cash_out" value="yes"> Yes
+        <input type="radio" name="cash_out" value="no"> No
+      </label>
+    </fieldset>
+
+    <!-- Submit -->
+    <br>
+    <style>
+      input[type="submit"] {
+        background: #3b82a6;
+        color: #fff;
+        border: none;
+        padding: 15px 30px;
+        font-size: 1em;
+        cursor: pointer;
+        border-radius: 5px;
+      }
+    </style>
+    <input type="submit" value="Get Estimate Now">
+  </form>
+  <footer>
+<footer style="font-size:14px; text-align:center; margin-top:20px;">
+  © Nautica Title USA Inc. 2014<br>
+  1035 South State Road 7, Suite 315-3<br>
+  Wellington, FL 33414<br>
+  Phone: <a href="tel:+17274913933">(727) 491-3933</a> | 
+  Fax: <a href="fax:+18772058835">(877) 205-8835</a>
+</footer>
+</body>
+</html>
